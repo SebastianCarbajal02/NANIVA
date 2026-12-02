@@ -1,0 +1,86 @@
+---
+// Política de privacidad de la app Naniva ERP Móvil (enlazada desde el footer)
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Nav from '@components/layout/Nav.astro';
+
+const site = Astro.site;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL('/', site).href },
+    { '@type': 'ListItem', position: 2, name: 'Política de privacidad', item: new URL('/politica-de-privacidad', site).href },
+  ],
+};
+---
+
+<BaseLayout
+  title="Política de privacidad de Naniva ERP Móvil | NANIVA"
+  description="Conoce qué datos trata la aplicación Naniva ERP Móvil, para qué se usan, dónde se guardan y cómo solicitar su corrección o eliminación."
+  schema={schema}
+>
+  <Nav />
+
+  <section class="pp-hero">
+    <div class="pp-inner">
+      <h1>Política de privacidad de <span>Naniva ERP Móvil</span></h1>
+      <p>Última actualización: <time datetime="2026-12-02">2 de diciembre de 2026</time>.</p>
+    </div>
+  </section>
+
+  <section class="pp-body">
+    <article class="pp-inner">
+      <p>Esta política describe cómo trata los datos la aplicación <strong>Naniva ERP Móvil</strong>, de NANIVA TECHNOLOGIES S.A.C., RUC 20615608221, con domicilio en Lima, Perú (en adelante, «Naniva»). La aplicación es para las empresas que usan el sistema Naniva ERP.</p>
+
+      <h2>1. Qué datos se tratan</h2>
+      <ul>
+        <li><strong>Cuenta:</strong> nombre, correo y contraseña para iniciar sesión. La contraseña se envía al servidor para validarla y no se guarda en el teléfono.</li>
+        <li><strong>Datos del negocio</strong> que el usuario consulta o registra: clientes (nombre o razón social, DNI o RUC, dirección, teléfono, correo), productos, inventario, ventas, cotizaciones, cobros y guías de remisión.</li>
+        <li><strong>Imágenes de productos</strong> que el usuario decide subir.</li>
+      </ul>
+
+      <h2>2. Para qué se usan</h2>
+      <p>Solo para que funcione el sistema de gestión de la empresa: iniciar sesión, aplicar los permisos de cada usuario y registrar y consultar sus operaciones. No se usan para publicidad ni se venden.</p>
+
+      <h2>3. Dónde se guardan</h2>
+      <p>Los datos del negocio se envían cifrados (HTTPS) a los servidores del sistema Naniva ERP de la empresa del usuario. En el teléfono se guardan la sesión, la dirección de la empresa, el correo (si se marca «Recordar mi cuenta») y las preferencias, como la impresora elegida.</p>
+
+      <h2>4. Permisos del teléfono</h2>
+      <ul>
+        <li><strong>Cámara:</strong> para leer códigos de barras. La imagen de la cámara se procesa en el teléfono.</li>
+        <li><strong>Bluetooth:</strong> para imprimir en impresoras ya emparejadas. No se usa para conocer la ubicación.</li>
+      </ul>
+
+      <h2>5. Servicios de terceros</h2>
+      <p>La aplicación usa Google ML Kit para leer códigos de barras y puede descargar tipografías de Google Fonts. Google puede recibir datos técnicos, como la dirección IP, información del dispositivo y diagnósticos, según su <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">política de privacidad</a>. Los datos del negocio no se comparten con Google ni con otros terceros, salvo los proveedores de alojamiento que prestan el servicio o cuando la ley lo exija (por ejemplo, el envío de comprobantes electrónicos a SUNAT que haga la empresa).</p>
+
+      <h2>6. Conservación y eliminación</h2>
+      <p>Los datos se conservan mientras la empresa mantenga el servicio y durante los plazos que exija la ley. Las cuentas las crea y elimina el administrador de cada empresa. Para acceder, corregir o eliminar sus datos, escriba al administrador de su empresa o a <a href="mailto:naniva.desarrollador@gmail.com">naniva.desarrollador@gmail.com</a>. Rigen además los derechos de la Ley N.º 29733, Ley de Protección de Datos Personales del Perú.</p>
+
+      <h2>7. Menores</h2>
+      <p>La aplicación es una herramienta de trabajo y no está dirigida a menores de 18 años.</p>
+
+      <h2>8. Cambios</h2>
+      <p>Los cambios se publicarán en esta misma página con su fecha.</p>
+    </article>
+  </section>
+</BaseLayout>
+
+<style>
+  .pp-inner { max-width: 800px; margin: 0 auto; }
+
+  /* 79px = alto del menú fijo */
+  .pp-hero { padding: calc(79px + 3rem) 1.5rem 3rem; background: #eaf3fe; }
+  .pp-hero h1 { color: #0b1f4d; text-wrap: balance; }
+  .pp-hero h1 span { color: #2563eb; }
+  .pp-hero p { margin-top: 1rem; color: #475569; }
+
+  .pp-body { padding: 3rem 1.5rem 5rem; background: #fff; color: #334155; line-height: 1.75; }
+  .pp-body h2 { margin: 2.25rem 0 0.6rem; color: #0f172a; font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
+  .pp-body ul { padding-left: 1.25rem; }
+  .pp-body li + li { margin-top: 0.5rem; }
+  .pp-body li::marker { color: #2563eb; }
+  .pp-body strong { color: #0f172a; }
+  .pp-body a { color: #1d4ed8; text-underline-offset: 3px; overflow-wrap: anywhere; }
+</style>
